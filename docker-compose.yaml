@@ -1,0 +1,22 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend-node
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - task-network
+  backend:
+    build: ./backend
+    container_name: backend-flask
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: ${MONGO_URI}
+    networks:
+      - task-network
+networks:
+  task-network:
+    driver: bridge
